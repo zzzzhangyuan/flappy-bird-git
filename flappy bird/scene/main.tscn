@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://bfpae87orb2wu"]
+
+[ext_resource type="Texture2D" uid="uid://dsroj0t3aj6tp" path="res://asset/little BG-Recovered.png" id="1_v0l8b"]
+[ext_resource type="Script" uid="uid://dismaydme0ufp" path="res://script/main.gd" id="1_wp4xf"]
+[ext_resource type="PackedScene" uid="uid://cpervotdy4cdi" path="res://scene/bird.tscn" id="2_wp4xf"]
+
+[node name="main" type="Node"]
+script = ExtResource("1_wp4xf")
+
+[node name="background" type="Sprite2D" parent="."]
+position = Vector2(576.3322, 360.825)
+scale = Vector2(3.760995, 3.760995)
+texture = ExtResource("1_v0l8b")
+
+[node name="bird" parent="." instance=ExtResource("2_wp4xf")]
+position = Vector2(140.00003, 163)
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="bird2" parent="." instance=ExtResource("2_wp4xf")]
+position = Vector2(141, 291)
