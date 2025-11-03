@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://jhdee1n2o8ia"]
+
+[ext_resource type="Texture2D" uid="uid://cxlijwgdyxwm6" path="res://asset/12 13 little BG-Recovered.png" id="1_jirmm"]
+
+[node name="background" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(431.87503, 466.9721)
+scale = Vector2(2.824347, 2.8243475)
+texture = ExtResource("1_jirmm")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Sprite2D"]
+position = Vector2(305.9114, 0)
+texture = ExtResource("1_jirmm")

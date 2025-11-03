@@ -15,6 +15,11 @@ run/main_scene="uid://bfpae87orb2wu"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
+[display]
+
+window/size/viewport_width=864
+window/size/viewport_height=936
+
 [dotnet]
 
 project/assembly_name="新建游戏项目"

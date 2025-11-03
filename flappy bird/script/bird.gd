@@ -9,12 +9,13 @@ var falling = false
 
 func _ready():
 	reset()
-	velocity = Vector2.ZERO
+	
 func reset():
 	birdalive = false
 	flying = false
 	falling = false
 	set_rotation(0)
+	velocity = Vector2.ZERO
 
 func _physics_process(delta):
 	if flying or falling == true:
