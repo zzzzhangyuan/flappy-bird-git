@@ -1,20 +1,22 @@
-[gd_scene load_steps=5 format=3 uid="uid://bfpae87orb2wu"]
+[gd_scene load_steps=6 format=3 uid="uid://bfpae87orb2wu"]
 
 [ext_resource type="Script" uid="uid://dismaydme0ufp" path="res://script/main.gd" id="1_wp4xf"]
 [ext_resource type="PackedScene" uid="uid://jhdee1n2o8ia" path="res://scene/background.tscn" id="2_brvut"]
 [ext_resource type="PackedScene" uid="uid://cpervotdy4cdi" path="res://scene/bird.tscn" id="2_wp4xf"]
+[ext_resource type="PackedScene" uid="uid://d3y4c2t374cxh" path="res://scene/pipe.tscn" id="4_0ha60"]
 [ext_resource type="PackedScene" uid="uid://ifc1o655m5iv" path="res://scene/ground.tscn" id="4_brvut"]
 
 [node name="main" type="Node"]
 script = ExtResource("1_wp4xf")
-gd_scroll_speed = null
-bg_scroll_speed = null
-PIPE_RANGE = null
+pipe_scene = ExtResource("4_0ha60")
+gd_scroll_speed = 2.5
+bg_scroll_speed = 0.3
+PIPE_RANGE = 190
 
 [node name="background" parent="." instance=ExtResource("2_brvut")]
 
 [node name="bird" parent="." instance=ExtResource("2_wp4xf")]
-position = Vector2(140, 160)
+position = Vector2(140.00003, 163)
 scale = Vector2(0.99999994, 0.99999994)
 flapstr = -490
 
