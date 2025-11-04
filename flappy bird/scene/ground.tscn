@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://ifc1o655m5iv"]
 
-[ext_resource type="Script" uid="uid://eft3ftck5d6x" path="res://ground.gd" id="1_oqcwv"]
+[ext_resource type="Script" uid="uid://eft3ftck5d6x" path="res://script/ground.gd" id="1_oqcwv"]
 [ext_resource type="Texture2D" uid="uid://bukxhjmsrjkwo" path="res://asset/ little GROUND.png" id="2_6a60p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xmgbl"]
