@@ -16,9 +16,7 @@ PIPE_RANGE = 190
 [node name="background" parent="." instance=ExtResource("2_brvut")]
 
 [node name="bird" parent="." instance=ExtResource("2_wp4xf")]
-position = Vector2(140.00003, 163)
-scale = Vector2(0.99999994, 0.99999994)
-flapstr = -490
+position = Vector2(140, 160)
 
 [node name="ground" parent="." instance=ExtResource("4_brvut")]
 z_index = 1
@@ -27,4 +25,5 @@ position = Vector2(0, 50)
 [node name="pipeTimer" type="Timer" parent="."]
 wait_time = 1.2999999999999998
 
+[connection signal="hit" from="ground" to="." method="_on_ground_hit"]
 [connection signal="timeout" from="pipeTimer" to="." method="_on_pipe_timer_timeout"]

@@ -43,6 +43,11 @@ func start_game():
 	$bird.flap()
 	$pipeTimer.start()
 
+func stop_game():
+	$pipeTimer.stop()
+	$bird.flying = false
+	game_running = false
+	game_over = true
 
 func _process(delta: float) -> void:
 	if game_running == true:
@@ -57,6 +62,8 @@ func _process(delta: float) -> void:
 		
 		for pipe in pipes:
 			pipe.position.x -=gd_scroll_speed
+			
+	check_top()
 	
 
 
@@ -71,5 +78,15 @@ func generate_pipes():
 	add_child(pipe)
 	pipes.append(pipe)
 
+func check_top():
+	if $bird.position.y < -10:
+		$bird.position.y = -10
+
 func bird_hit():
-	pass
+	$bird.flying = false
+	$bird.falling = true
+	stop_game()
+	
+func _on_ground_hit() -> void:
+	$bird.falling = false
+	stop_game()
