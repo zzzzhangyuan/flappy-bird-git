@@ -23,10 +23,13 @@ func new_game():
 	game_running = false
 	game_over = false
 	score = 0
+	$scoreLabel.text = str(score)
 	gd_scroll = 0
 	bg_scroll = 0
+	get_tree().call_group("pipes", "queue_free")
 	pipes.clear()
 	$bird.reset()
+	$"gameover scene".hide()
 
 func _input(event: InputEvent) -> void:
 	if game_over == false:
@@ -46,13 +49,14 @@ func start_game():
 func stop_game():
 	$pipeTimer.stop()
 	$bird.flying = false
+	$"gameover scene".show()
 	game_running = false
 	game_over = true
 
 func _process(delta: float) -> void:
 	if game_running == true:
-		gd_scroll += gd_scroll_speed
-		bg_scroll += bg_scroll_speed
+		gd_scroll += gd_scroll_speed * delta * 240
+		bg_scroll += bg_scroll_speed * delta * 240
 		if gd_scroll >= screen_size.x:
 			gd_scroll = 0
 		if bg_scroll >= screen_size.x:
@@ -61,7 +65,7 @@ func _process(delta: float) -> void:
 		$background.position.x = -bg_scroll 
 		
 		for pipe in pipes:
-			pipe.position.x -=gd_scroll_speed
+			pipe.position.x -=gd_scroll_speed * delta * 240 
 			
 	check_top()
 	
@@ -75,8 +79,13 @@ func generate_pipes():
 	pipe.position.x = screen_size.x + PIPE_DELAY
 	pipe.position.y = (screen_size.y - ground_height) / 2 + randi_range(-PIPE_RANGE, PIPE_RANGE)
 	pipe.hit.connect(bird_hit)
+	pipe.scored.connect(scored)
 	add_child(pipe)
 	pipes.append(pipe)
+
+func scored():
+	score += 1
+	$scoreLabel.text = str(score)
 
 func check_top():
 	if $bird.position.y < -10:
@@ -90,3 +99,7 @@ func bird_hit():
 func _on_ground_hit() -> void:
 	$bird.falling = false
 	stop_game()
+
+
+func _on_gameover_scene_restart() -> void:
+	new_game()

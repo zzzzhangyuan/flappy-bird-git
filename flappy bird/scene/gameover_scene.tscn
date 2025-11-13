@@ -1,0 +1,45 @@
+[gd_scene load_steps=9 format=3 uid="uid://byq3ms4jmkyuq"]
+
+[ext_resource type="Script" uid="uid://btkpgt2pvu2q7" path="res://scene/gameover_scene.gd" id="1_h5o8i"]
+[ext_resource type="Texture2D" uid="uid://boeep5nmq72kl" path="res://asset/重开按钮.png" id="1_t280p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h5o8i"]
+atlas = ExtResource("1_t280p")
+region = Rect2(70, 60, 128, 69)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3twar"]
+texture = SubResource("AtlasTexture_h5o8i")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3twar"]
+atlas = ExtResource("1_t280p")
+region = Rect2(70, 60, 128, 69)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8er4q"]
+texture = SubResource("AtlasTexture_3twar")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p7y5c"]
+atlas = ExtResource("1_t280p")
+region = Rect2(70, 60, 128, 69)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l8y6o"]
+texture = SubResource("AtlasTexture_p7y5c")
+
+[node name="gameover scene" type="CanvasLayer"]
+script = ExtResource("1_h5o8i")
+
+[node name="restartButton" type="Button" parent="."]
+anchors_preset = -1
+anchor_left = 0.3414352
+anchor_top = 0.6666667
+anchor_right = 0.5972222
+anchor_bottom = 0.775641
+offset_right = -208.0
+offset_bottom = -96.0
+scale = Vector2(17, 17)
+size_flags_horizontal = 4
+theme_override_styles/normal = SubResource("StyleBoxTexture_3twar")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_8er4q")
+theme_override_styles/hover = SubResource("StyleBoxTexture_l8y6o")
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="restartButton" to="." method="_on_restart_button_pressed"]

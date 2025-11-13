@@ -1,15 +1,16 @@
-[gd_scene load_steps=6 format=3 uid="uid://bfpae87orb2wu"]
+[gd_scene load_steps=7 format=3 uid="uid://bfpae87orb2wu"]
 
 [ext_resource type="Script" uid="uid://dismaydme0ufp" path="res://script/main.gd" id="1_wp4xf"]
 [ext_resource type="PackedScene" uid="uid://jhdee1n2o8ia" path="res://scene/background.tscn" id="2_brvut"]
 [ext_resource type="PackedScene" uid="uid://cpervotdy4cdi" path="res://scene/bird.tscn" id="2_wp4xf"]
 [ext_resource type="PackedScene" uid="uid://d3y4c2t374cxh" path="res://scene/pipe.tscn" id="4_0ha60"]
 [ext_resource type="PackedScene" uid="uid://ifc1o655m5iv" path="res://scene/ground.tscn" id="4_brvut"]
+[ext_resource type="PackedScene" uid="uid://byq3ms4jmkyuq" path="res://scene/gameover_scene.tscn" id="6_4j5ol"]
 
 [node name="main" type="Node"]
 script = ExtResource("1_wp4xf")
 pipe_scene = ExtResource("4_0ha60")
-gd_scroll_speed = 2.5
+gd_scroll_speed = 2.2
 bg_scroll_speed = 0.3
 PIPE_RANGE = 190
 
@@ -17,13 +18,31 @@ PIPE_RANGE = 190
 
 [node name="bird" parent="." instance=ExtResource("2_wp4xf")]
 position = Vector2(140, 160)
+flapstr = -420
 
 [node name="ground" parent="." instance=ExtResource("4_brvut")]
 z_index = 1
 position = Vector2(0, 50)
 
 [node name="pipeTimer" type="Timer" parent="."]
-wait_time = 1.2999999999999998
+wait_time = 1.2
+
+[node name="scoreLabel" type="Label" parent="."]
+z_index = 1
+anchors_preset = -1
+anchor_left = 0.03935185
+anchor_top = 0.014957265
+anchor_right = 0.08564815
+anchor_bottom = 0.11752137
+offset_right = -11.0
+offset_bottom = -27.0
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 70
+text = "0"
+metadata/_edit_use_anchors_ = true
+
+[node name="gameover scene" parent="." instance=ExtResource("6_4j5ol")]
 
 [connection signal="hit" from="ground" to="." method="_on_ground_hit"]
 [connection signal="timeout" from="pipeTimer" to="." method="_on_pipe_timer_timeout"]
+[connection signal="restart" from="gameover scene" to="." method="_on_gameover_scene_restart"]
