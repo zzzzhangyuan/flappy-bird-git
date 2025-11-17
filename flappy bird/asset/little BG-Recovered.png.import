@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dsroj0t3aj6tp"
 path.s3tc="res://.godot/imported/little BG-Recovered.png-93ace6990a6683279ebcbb7307898c99.s3tc.ctex"
+path.etc2="res://.godot/imported/little BG-Recovered.png-93ace6990a6683279ebcbb7307898c99.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://asset/little BG-Recovered.png"
-dest_files=["res://.godot/imported/little BG-Recovered.png-93ace6990a6683279ebcbb7307898c99.s3tc.ctex"]
+dest_files=["res://.godot/imported/little BG-Recovered.png-93ace6990a6683279ebcbb7307898c99.s3tc.ctex", "res://.godot/imported/little BG-Recovered.png-93ace6990a6683279ebcbb7307898c99.etc2.ctex"]
 
 [params]
 

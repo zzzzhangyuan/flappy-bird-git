@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://uajtc6g4pilq"
 path.s3tc="res://.godot/imported/GROUND.png-0b64335ed62e32476005970b239b68ac.s3tc.ctex"
+path.etc2="res://.godot/imported/GROUND.png-0b64335ed62e32476005970b239b68ac.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://asset/GROUND.png"
-dest_files=["res://.godot/imported/GROUND.png-0b64335ed62e32476005970b239b68ac.s3tc.ctex"]
+dest_files=["res://.godot/imported/GROUND.png-0b64335ed62e32476005970b239b68ac.s3tc.ctex", "res://.godot/imported/GROUND.png-0b64335ed62e32476005970b239b68ac.etc2.ctex"]
 
 [params]
 
