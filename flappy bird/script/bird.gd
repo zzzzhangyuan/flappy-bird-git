@@ -39,7 +39,7 @@ func _physics_process(delta):
 func flap():
 	velocity.y = flapstr
 
-
+#wtf
 
   
 
