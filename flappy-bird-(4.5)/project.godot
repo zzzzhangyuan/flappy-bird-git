@@ -1,0 +1,44 @@
+config_version=5
+
+[application]
+
+config/name="flappy bird (4.5)"
+run/main_scene="uid://bfpae87orb2wu"
+config/features=PackedStringArray("4.5", "Forward Plus")
+config/icon="res://icon.svg"
+
+[debug]
+
+settings/stdout/print_fps=true
+
+[display]
+
+window/size/viewport_width=864
+window/size/viewport_height=936
+
+[dotnet]
+
+project/assembly_name="新建游戏项目"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/ai_assistant_hub/plugin.cfg")
+
+[global_group]
+
+pipes=""
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[plugins]
+
+ai_assistant_hub/llm_api="ollamaturbo_api"
+ai_assistant_hub/preferences/thinking_target=0
+ai_assistant_hub/preferences/skip_greeting=false
+ai_assistant_hub/preferences/always_scroll_to_bottom=false
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0

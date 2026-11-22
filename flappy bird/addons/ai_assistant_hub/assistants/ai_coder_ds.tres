@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="AIAssistantResource" load_steps=11 format=3 uid="uid://ifnfkeucdn5e"]
+[gd_resource type="Resource" script_class="AIAssistantResource" format=3 uid="uid://ifnfkeucdn5e"]
 
 [ext_resource type="Resource" uid="uid://dh02cksootrsy" path="res://addons/ai_assistant_hub/llm_providers/ollamaturbo.tres" id="1_52j63"]
 [ext_resource type="Script" uid="uid://n881eech50du" path="res://addons/ai_assistant_hub/quick_prompts/ai_quick_prompt_resource.gd" id="2_ga705"]

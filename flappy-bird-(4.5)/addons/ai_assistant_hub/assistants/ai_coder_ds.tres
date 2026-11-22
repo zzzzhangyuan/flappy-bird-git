@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="AIAssistantResource" load_steps=11 format=3 uid="uid://ifnfkeucdn5e"]
+
+[ext_resource type="Resource" uid="uid://dh02cksootrsy" path="res://addons/ai_assistant_hub/llm_providers/ollamaturbo.tres" id="1_52j63"]
+[ext_resource type="Script" uid="uid://n881eech50du" path="res://addons/ai_assistant_hub/quick_prompts/ai_quick_prompt_resource.gd" id="2_ga705"]
+[ext_resource type="Texture2D" uid="uid://qjvopjqelt0m" path="res://addons/ai_assistant_hub/graphics/icons/linear_32_3dmsicons.png" id="3_opgck"]
+[ext_resource type="Script" uid="uid://dme6finhjuohc" path="res://addons/ai_assistant_hub/assistants/ai_assistant_resource.gd" id="3_sc60k"]
+[ext_resource type="Texture2D" uid="uid://beq5nk70uk8v4" path="res://addons/ai_assistant_hub/graphics/icons/edit_chat_icon.png" id="4_ga705"]
+
+[sub_resource type="Resource" id="Resource_sc60k"]
+script = ExtResource("2_ga705")
+action_name = "人话解释"
+action_prompt = "返回一段使用通俗语言的具体的代码解释
+每句代码单独输出解释
+每句解释单独换行
+上下行之间可有逻辑连系词
+只输出代码注释，不输出源代码
+{CODE}"
+response_target = 1
+format_response_as_comment = true
+metadata/_custom_type_script = "uid://n881eech50du"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_injj5"]
+atlas = ExtResource("3_opgck")
+region = Rect2(897, 2, 29, 28)
+
+[sub_resource type="Resource" id="Resource_opgck"]
+script = ExtResource("2_ga705")
+action_name = "代码"
+action_prompt = "原样返回这段代码，写一段代码替换以“#代码”开头的注释，并保留这段注释，不要修改源代码的其他部分
+{CODE}
+"
+icon = SubResource("AtlasTexture_injj5")
+response_target = 1
+code_placement = 2
+metadata/_custom_type_script = "uid://n881eech50du"
+
+[sub_resource type="Resource" id="Resource_xn5r7"]
+script = ExtResource("2_ga705")
+action_name = "代码注释"
+action_prompt = "返回一段具体的代码描述
+每句代码单独输出解释
+每句解释单独换行
+只输出代码注释，不输出源代码
+{CODE}"
+response_target = 1
+format_response_as_comment = true
+metadata/_custom_type_script = "uid://n881eech50du"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xn5r7"]
+atlas = ExtResource("4_ga705")
+region = Rect2(0, 1, 40, 38)
+
+[resource]
+script = ExtResource("3_sc60k")
+type_name = "coder_ds"
+type_icon = SubResource("AtlasTexture_xn5r7")
+ai_model = "deepseek-v3.1:671b"
+llm_provider = ExtResource("1_52j63")
+quick_prompts = Array[ExtResource("2_ga705")]([SubResource("Resource_sc60k"), SubResource("Resource_opgck"), SubResource("Resource_xn5r7")])
